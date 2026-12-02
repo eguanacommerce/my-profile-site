@@ -1,0 +1,98 @@
+/* Editorial / flat style: cream background, deep navy ink, monochrome */
+:root {
+  --bg: #f4f6ec;
+  --ink: #27303b;
+  --muted: #5b6672;
+  --line: #27303b;
+  --line-soft: #dfe3d6;
+  --accent: #27303b;
+  --photo: #d8c8b6;
+}
+.dark {
+  --bg: #161b22;
+  --ink: #eef1e6;
+  --muted: #a3acb8;
+  --line: #3a4553;
+  --line-soft: #262e39;
+  --accent: #eef1e6;
+  --photo: #2b3440;
+}
+
+html { scroll-padding-top: 6rem; }
+body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; }
+.muted { color: var(--muted); }
+
+/* Header */
+.site-header { background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav-link { color: var(--ink); transition: color .2s; }
+.nav-link:hover { color: var(--accent); }
+
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 2.25rem; min-width: 2.25rem; border: 1px solid var(--line);
+  color: var(--ink); background: transparent; transition: background .2s, color .2s;
+}
+.icon-btn:hover { background: var(--ink); color: var(--bg); }
+
+/* Buttons (sharp corners) */
+.btn-outline, .btn-solid {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .75rem 1.75rem; font-weight: 600; font-size: .95rem;
+  border: 1px solid var(--ink); transition: background .2s, color .2s, border-color .2s;
+}
+.btn-outline { color: var(--ink); background: transparent; }
+.btn-outline:hover { background: var(--ink); color: var(--bg); }
+.btn-solid { color: var(--bg); background: var(--ink); }
+.btn-solid:hover { opacity: .85; }
+
+/* Hero */
+.hero-bar { width: 8.5rem; height: .6rem; background: var(--accent); }
+.hero-title {
+  font-weight: 700; letter-spacing: -.035em; line-height: 1.08; color: var(--ink);
+  font-size: clamp(2.6rem, 7.2vw, 5rem);
+}
+.hero-title span { display: block; white-space: nowrap; }
+.photo-frame {
+  position: relative; background: var(--photo); aspect-ratio: 4 / 4.6; overflow: hidden;
+}
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+.photo-fallback {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 6rem; font-weight: 800; letter-spacing: -.04em; color: rgba(255,255,255,.55);
+}
+.quote-mark { position: absolute; left: 1.25rem; bottom: 1.25rem; width: 2.25rem; color: rgba(255,255,255,.85); }
+
+.social { display: inline-flex; width: 1.5rem; height: 1.5rem; color: var(--ink); transition: color .2s, transform .2s; }
+.social:hover { color: var(--accent); transform: translateY(-2px); }
+
+/* Sections */
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.section-title { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; color: var(--ink); }
+.rule { border-top: 1px solid var(--line); }
+
+/* Highlights grid */
+.stat-grid { border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.stat-cell { padding: 2rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .25s; }
+.stat-cell:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.stat { font-size: 3.75rem; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--ink); }
+.stat sup, .stat .plus { color: var(--accent); }
+.cell-title { font-size: 1.1rem; font-weight: 700; margin-top: 1rem; color: var(--ink); }
+.cell-text { margin-top: .5rem; font-size: .95rem; line-height: 1.6; color: var(--muted); }
+.cell-icon { width: 2.25rem; height: 2.25rem; color: var(--accent); }
+
+/* Expertise rows */
+.exp-row { display: grid; gap: 1rem; padding: 1.75rem 0; border-top: 1px solid var(--line-soft); }
+@media (min-width: 768px) { .exp-row { grid-template-columns: 16rem 1fr; gap: 3rem; } }
+.exp-row h3 { font-weight: 700; font-size: 1.1rem; color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: .6rem; }
+.chips span { padding: .4rem 1rem; font-size: .875rem; font-weight: 500; border: 1px solid var(--line); color: var(--ink); transition: background .2s, color .2s, border-color .2s; }
+.chips span:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { scroll-behavior: auto !important; }
+}
